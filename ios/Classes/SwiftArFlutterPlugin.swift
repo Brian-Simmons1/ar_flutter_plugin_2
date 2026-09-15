@@ -12,7 +12,20 @@ public class SwiftArFlutterPlugin: NSObject, FlutterPlugin {
   }
 
   public func handle(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
-    result("iOS " + UIDevice.current.systemVersion)
+    switch call.method {
+    case "getPlatformVersion":
+      result("iOS " + UIDevice.current.systemVersion)
+    // The ARCore availability probe added for Android (see ArFlutterPlugin.kt).
+    // ARKit is part of iOS rather than a separate install, so there is nothing
+    // to check here and the answers are fixed; the methods exist so the
+    // channel's contract is the same on both platforms.
+    case "checkArCoreAvailability":
+      result("SUPPORTED_INSTALLED")
+    case "requestArCoreInstall":
+      result("INSTALLED")
+    default:
+      result(FlutterMethodNotImplemented)
+    }
   }
 
 }
